@@ -2,8 +2,14 @@ package com.seha.springboot.crud.dao;
 
 import com.seha.springboot.crud.entity.Student;
 
+import java.util.List;
+
 public interface StudentDAO {
 
     void save(Student student);
+
+    Student findById(Integer id);
+
+    List<Student> findAll();
 
 }

@@ -2,9 +2,12 @@ package com.seha.springboot.crud.dao;
 
 import com.seha.springboot.crud.entity.Student;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Repository
 public class StudentDAOImpl implements StudentDAO{
@@ -23,5 +26,30 @@ public class StudentDAOImpl implements StudentDAO{
     @Transactional
     public void save(Student student) {
         entityManager.persist(student);
+    }
+
+    @Override
+    public Student findById(Integer id) {
+        return entityManager.find(Student.class, id);
+
+        /*
+        Student student = entityManager.find(Student.class, id);
+        return student;
+        */
+    }
+
+
+    @Override
+    public List<Student> findAll() {
+
+        //create a query
+        //TypedQuery<Student> query1 = entityManager.createQuery("From Student", Student.class);
+
+        TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName", Student.class);
+        //TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName asc ", Student.class);
+        //TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName desc ", Student.class);
+
+        //return query result
+        return query1.getResultList();
     }
 }
