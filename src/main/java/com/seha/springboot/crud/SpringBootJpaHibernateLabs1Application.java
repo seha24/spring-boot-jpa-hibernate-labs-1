@@ -28,9 +28,32 @@ public class SpringBootJpaHibernateLabs1Application {
 
 			//queryForStudents(studentDAO);
 
-			queryForStudentsByLastName(studentDAO);
+			//queryForStudentsByLastName(studentDAO);
+
+			updateStudent(studentDAO);
 
 		};
+	}
+
+	private void updateStudent(StudentDAO studentDAO) {
+		String newLastName1 = "Sparrow";
+
+		// retrieve student based on the id (primary key)
+		int studentId1 = 1;
+		System.out.println("retrieving student with id: " + studentId1);
+		Student retrievedStudent1 = studentDAO.findById(studentId1);
+
+		//change last name
+		System.out.println("changing last name to: " + newLastName1);
+		retrievedStudent1.setLastName(newLastName1);
+
+		//update the student table
+		System.out.println("updating student table...");
+		studentDAO.update(retrievedStudent1);
+
+		//display the updated student
+		System.out.println(retrievedStudent1);
+
 	}
 
 	private void queryForStudentsByLastName(StudentDAO studentDAO) {
