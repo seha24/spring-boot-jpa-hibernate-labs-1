@@ -30,9 +30,27 @@ public class SpringBootJpaHibernateLabs1Application {
 
 			//queryForStudentsByLastName(studentDAO);
 
-			updateStudent(studentDAO);
+			//updateStudent(studentDAO);
+
+			//deleteStudent(studentDAO);
+
+			deleteAllStudents(studentDAO);
 
 		};
+	}
+
+	private void deleteAllStudents(StudentDAO studentDAO) {
+		System.out.println("deleting all students from table...");
+		int numRowsDeleted = studentDAO.deleteAll();
+		System.out.println("number of rows deleted is: " + numRowsDeleted);
+	}
+
+	private void deleteStudent(StudentDAO studentDAO) {
+
+		int studentId1 = 3;
+		System.out.println("deleting student with id: " + studentId1);
+		studentDAO.delete(studentId1);
+
 	}
 
 	private void updateStudent(StudentDAO studentDAO) {

@@ -77,6 +77,27 @@ public class StudentDAOImpl implements StudentDAO{
         entityManager.merge(student);
     }
 
+    @Transactional
+    @Override
+    public void delete(Integer id) {
+        //retrieve the student obj
+        Student student1 = entityManager.find(Student.class, id);
 
+        //delete the student from the student table
+        entityManager.remove(student1);
+
+    }
+
+
+    @Override
+    @Transactional
+    public int deleteAll() {
+        return entityManager.createQuery("DELETE FROM Student").executeUpdate();
+
+    /*
+        int deletedRows1 = entityManager.createQuery("DELETE FROM Student").executeUpdate();
+        return deletedRows1;
+    */
+    }
 }
 
