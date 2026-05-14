@@ -43,13 +43,34 @@ public class StudentDAOImpl implements StudentDAO{
     public List<Student> findAll() {
 
         //create a query
-        //TypedQuery<Student> query1 = entityManager.createQuery("From Student", Student.class);
+        TypedQuery<Student> query1 = entityManager.createQuery("From Student", Student.class);
 
-        TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName", Student.class);
+        //TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName", Student.class);
         //TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName asc ", Student.class);
         //TypedQuery<Student> query1 = entityManager.createQuery("From Student order by lastName desc ", Student.class);
+
+
+        //return query result
+        return query1.getResultList();
+    }
+
+
+    @Override
+    public List<Student> findByLastName(String lastName) {
+
+        //create a query
+        TypedQuery<Student> query1 = entityManager.createQuery(
+                "FROM Student WHERE lastName=:dataAsParam1",
+                Student.class
+        );
+
+        //set query parameter
+        query1.setParameter("dataAsParam1", lastName);
 
         //return query result
         return query1.getResultList();
     }
 }
+
+
+

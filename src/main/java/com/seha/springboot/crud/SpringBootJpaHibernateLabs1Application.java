@@ -26,9 +26,25 @@ public class SpringBootJpaHibernateLabs1Application {
 
 			//readStudent(studentDAO);
 
-			queryForStudents(studentDAO);
+			//queryForStudents(studentDAO);
+
+			queryForStudentsByLastName(studentDAO);
 
 		};
+	}
+
+	private void queryForStudentsByLastName(StudentDAO studentDAO) {
+		String chosenLastName1 = "Teach";
+
+		//retrieve all students
+		System.out.println("retrieving all students with lastname " + chosenLastName1);
+		List<Student> studentsList1 = studentDAO.findByLastName(chosenLastName1);
+
+		//display all students with for each
+		for (var student : studentsList1) {
+			System.out.println(student);
+		}
+
 	}
 
 	private void queryForStudents(StudentDAO studentDAO) {
