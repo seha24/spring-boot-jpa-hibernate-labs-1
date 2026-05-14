@@ -22,7 +22,7 @@ public class SpringBootJpaHibernateLabs1Application {
 
 			//createStudent(studentDAO);
 
-			//createMultipleStudents(studentDAO);
+			createMultipleStudents(studentDAO);
 
 			//readStudent(studentDAO);
 
@@ -34,7 +34,7 @@ public class SpringBootJpaHibernateLabs1Application {
 
 			//deleteStudent(studentDAO);
 
-			deleteAllStudents(studentDAO);
+			//deleteAllStudents(studentDAO);
 
 		};
 	}
